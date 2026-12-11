@@ -1,0 +1,114 @@
+{
+ "all_pass": true,
+ "arms": [
+  {
+   "arm": "A_clean_exact_derivs",
+   "coeff_rel_err": 0.0,
+   "derivatives": "analytic",
+   "forecast_ok": true,
+   "forecast_rmse_rel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "structure_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "arm": "B_clean_central_diff",
+   "coeff_rel_err": 0.007067,
+   "derivatives": "central_difference",
+   "forecast_ok": true,
+   "forecast_rmse_rel": [
+    0.000159,
+    0.000163,
+    0.000151
+   ],
+   "structure_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "arm": "C_noisy_abstain",
+   "derivatives": "central_difference_on_noisy_states",
+   "reason": "derivative_SNR_below_prereg_floor",
+   "snr_estimates": [
+    1.0745,
+    1.1401,
+    1.228
+   ],
+   "verdict": "ABSTAIN"
+  },
+  {
+   "arm": "D_overprune_injection",
+   "coeff_rel_err": 1.0,
+   "derivatives": "analytic",
+   "forecast_ok": false,
+   "forecast_rmse_rel": [
+    0.599595,
+    0.747493,
+    0.270345
+   ],
+   "structure_ok": false,
+   "verdict": "FAIL"
+  },
+  {
+   "arm": "E_ghost_sign_flip",
+   "coeff_rel_err": 2.0,
+   "derivatives": "analytic",
+   "forecast_ok": false,
+   "forecast_rmse_rel": [
+    1.007668,
+    0.998046,
+    0.784801
+   ],
+   "structure_ok": true,
+   "verdict": "FAIL"
+  }
+ ],
+ "changelog_v13": "v1.3: support = terms surviving preregistered STLSQ lambda (relative 1e-6 micro-threshold sat below central-difference truncation noise); v1.2 fix: dz true-support list now sorted (unsorted [5,3] falsely failed every structure check); v1.1: column-normalized lstsq; relative support threshold 1e-6*maxcoef; STLSQ empty-keep -> zero model; dead code removed; gates unchanged",
+ "content_sha256": "0afe1304cb64166ec9ce64c98655c5b72c0470799e2de69577801d190033bf41",
+ "determinism": "LCG seed 20261211, pure stdlib, no wall-clock, double-run byte-identical",
+ "est_doctrine": "PASS/FAIL/ABSTAIN/ERROR evidence-gate receipts, preregistered gates, fail-closed",
+ "gates_prereg": {
+  "coeff_rel_err_max": 0.05,
+  "deriv_snr_floor": 2.0,
+  "forecast_rmse_rel_max": 0.25,
+  "noise_sigma": 0.5,
+  "stlsq_lambda_default": 0.5,
+  "stlsq_lambda_overprune": 100.0,
+  "support_definition": "terms with |coef| >= stlsq_lambda_default"
+ },
+ "governed_discovery_ready": true,
+ "lap": "DEC19",
+ "method": "SINDy (Brunton, Proctor & Kutz 2016) per ktgster/physics-informed-ml notebook 03",
+ "params": {
+  "beta": 2.6666666666666665,
+  "rho": 28.0,
+  "sigma": 10.0
+ },
+ "sampling": {
+  "dt": 0.002,
+  "t_holdout": 1.0,
+  "t_train": 5.0,
+  "t_transient": 5.0
+ },
+ "schema": "szl.governed-sindy/v1",
+ "source_commit": "0d4af39e58710abfaff5ee7cc2d19183fabd78e3",
+ "system": "Lorenz",
+ "true_support": {
+  "0": [
+   1,
+   2
+  ],
+  "1": [
+   1,
+   2,
+   6
+  ],
+  "2": [
+   3,
+   5
+  ]
+ },
+ "version": "1.3"
+}

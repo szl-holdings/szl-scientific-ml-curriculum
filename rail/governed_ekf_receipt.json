@@ -1,0 +1,56 @@
+{
+ "all_pass": true,
+ "arms": [
+  {
+   "arm": "A_dense_informative_obs",
+   "final_state_err": 0.011383,
+   "max_nis": 0.888,
+   "mean_nis": 0.2507,
+   "mean_post_trace": 0.006464,
+   "n_obs": 2500,
+   "verdict": "PASS"
+  },
+  {
+   "arm": "B_sparse_noisy_obs",
+   "final_state_err": 0.175284,
+   "max_nis": 0.5518,
+   "mean_nis": 0.3186,
+   "mean_post_trace": 2.248071,
+   "n_obs": 10,
+   "verdict": "ABSTAIN"
+  },
+  {
+   "arm": "C_ghost_model_wrong_rho",
+   "final_state_err": 4.270448,
+   "max_nis": 334.7016,
+   "mean_nis": 152.2085,
+   "mean_post_trace": 0.007447,
+   "n_obs": 2500,
+   "verdict": "FAIL"
+  }
+ ],
+ "calibration_disclosure": "gate constants fixed after development runs on these three synthetic scenarios; no post-hoc per-arm adjustment",
+ "content_sha256": "f7c69f8f358db94ec50dcd8e69b033df4bdcb4169396898145746c3a2da5d12c",
+ "determinism": "LCG seed 20261212, pure stdlib, no wall-clock",
+ "est_doctrine": "filter-theoretic abstention: NIS + posterior-covariance gates, preregistered, fail-closed",
+ "gates_prereg": {
+  "n_substeps_cov": 4,
+  "nis_bound_chi2_99pct_3dof": 11.345,
+  "post_cov_trace_floor": 1.0
+ },
+ "governed_abstention_ready": true,
+ "lap": "DEC20",
+ "method": "Extended Kalman Filter (Evensen lineage) per ktgster/physics-informed-ml notebook 10",
+ "params": {
+  "beta": 2.6666666666666665,
+  "rho": 28.0,
+  "sigma": 10.0
+ },
+ "sampling": {
+  "dt": 0.002,
+  "t_run": 5.0,
+  "t_transient": 5.0
+ },
+ "schema": "szl.governed-ekf/v1",
+ "system": "Lorenz"
+}

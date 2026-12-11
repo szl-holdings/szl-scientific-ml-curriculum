@@ -1,0 +1,17 @@
+szl-scientific-ml-curriculum
+Copyright 2026 SZL Holdings
+
+This product includes software and content developed by third parties:
+
+1. notebooks/*.ipynb and notebooks/UPSTREAM_LICENSE_MIT
+   Origin: https://github.com/ktgster/physics-informed-ml
+   Commit: 0d4af39e58710abfaff5ee7cc2d19183fabd78e3
+   Copyright (c) 2026 ktgster
+   License: MIT (see notebooks/UPSTREAM_LICENSE_MIT)
+   Notebooks are included unmodified, with outputs as committed upstream.
+   Method authorship rests with the cited researchers (Brunton/Proctor/Kutz,
+   Chen, Raissi/Perdikaris/Karniadakis, Rackauckas, Lu, Li, Evensen, and
+   others cited within the notebooks); ktgster is the curator.
+
+2. rail/governed_*.py
+   Authored by the SZL estate (Apache-2.0, this repository's LICENSE).
