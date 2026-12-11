@@ -32,6 +32,12 @@ estate evidence mandate.
 
 ## Status
 
-v0.1 skeleton. Notebooks included as committed by upstream (estate
-re-execution + pinned environment lock are the next milestone; notebooks do
-not become governed evidence until then).
+v0.2 production rail. CI (this repository) runs the full governed rail
+selfchecks and the test suite on every push, and continuously cross-verifies
+the published physics-bench-micro discovered-equation tasks. The deterministic
+rail scripts regenerate their receipts byte-identically on every run
+(determinism is checked by construction). Notebooks remain at upstream-output
+state (outputs as committed by ktgster/physics-informed-ml @ 0d4af39); they do
+NOT carry governed-evidence status until the estate re-execution milestone
+(pinned lock + nbval), which is queued and respects the shared-GPU estate
+discipline. See notebooks/ENVIRONMENT.md.

@@ -13,7 +13,7 @@
 # (true over-prune semantics; v1.0 kept the full active set by accident),
 # dead code removed. Gates themselves unchanged.
 
-import json, math, hashlib
+import json, math, hashlib, os
 
 SEED = 20261211
 SIGMA, RHO, BETA = 10.0, 28.0, 8.0 / 3.0
@@ -221,7 +221,7 @@ receipt = {
 }
 content = json.dumps(receipt, sort_keys=True, separators=(',', ':'))
 receipt['content_sha256'] = hashlib.sha256(content.encode()).hexdigest()
-with open('C:/SZL/frontier/governed_sindy_receipt.json', 'w') as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'governed_sindy_receipt.json'), 'w') as fh:
     json.dump(receipt, fh, indent=1, sort_keys=True)
 for r in results:
     print(r['arm'], '->', r['verdict'])

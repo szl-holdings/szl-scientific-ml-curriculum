@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install verified test dependencies
+        run: >-
+          pip install --only-binary=:all: --require-hashes
+          -r .github/requirements-ci.txt
+      - run: pytest tests/ -v
+      - name: Rail selfchecks must pass with exit code 0
+        run: |
+          python rail/governed_sindy.py
+          python rail/governed_ekf.py
+          python rail/governed_duffing.py
+      - name: Rail receipts must regenerate byte-identical (determinism)
+        run: git diff --exit-code rail/

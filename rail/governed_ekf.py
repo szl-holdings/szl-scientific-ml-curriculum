@@ -14,7 +14,7 @@
 # Calibration disclosure: gate constants below were fixed after development
 # runs on these three synthetic scenarios; no post-hoc per-arm adjustment.
 
-import json, math, hashlib
+import json, math, hashlib, os
 
 SEED = 20261212
 SIGMA, RHO, BETA = 10.0, 28.0, 8.0 / 3.0
@@ -178,7 +178,7 @@ receipt = {
 }
 content = json.dumps(receipt, sort_keys=True, separators=(',', ':'))
 receipt["content_sha256"] = hashlib.sha256(content.encode()).hexdigest()
-with open('C:/SZL/frontier/governed_ekf_receipt.json', 'w') as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'governed_ekf_receipt.json'), 'w') as fh:
     json.dump(receipt, fh, indent=1, sort_keys=True)
 for r in results:
     print(r['arm'], '->', r['verdict'], 'mean_nis=' + str(r.get('mean_nis')), 'mean_trace=' + str(r.get('mean_post_trace')))
