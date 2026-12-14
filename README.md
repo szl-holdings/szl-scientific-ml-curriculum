@@ -4,6 +4,10 @@ Governed evidence-notebook curriculum for scientific and physics-informed ML,
 absorbed from the study of ktgster/physics-informed-ml (DEC19) under the
 estate evidence mandate.
 
+## Scope and data boundary
+
+The repository covers scientific and physics-informed ML evidence notebooks and deterministic governed scripts. Whether it is non-clinical is UNKNOWN; policies for patient data, PHI, and synthetic-only use are unstated.
+
 ## Doctrine
 
 - **Notebooks are governed evidence, never gates.** A notebook in this repo is
@@ -41,3 +45,10 @@ state (outputs as committed by ktgster/physics-informed-ml @ 0d4af39); they do
 NOT carry governed-evidence status until the estate re-execution milestone
 (pinned lock + nbval), which is queued and respects the shared-GPU estate
 discipline. See notebooks/ENVIRONMENT.md.
+
+## What this is NOT
+
+- Notebooks are never gates; citable evidence comes from receipts for deterministic governed scripts in `rail/`.
+- The absorbed notebooks are not currently governed evidence: they remain at upstream-output state and await estate re-execution with a pinned lock and nbval.
+- A notebook is not admissible as governed evidence without committed executed outputs, a pinned environment, an attached receipt, and nbval/nbqa checks in CI.
+- The rail does not convert low-information data into a wrong equation; preregistered fail-closed gates yield ABSTAIN.

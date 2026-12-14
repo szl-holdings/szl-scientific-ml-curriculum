@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "szl-scientific-ml-curriculum"
+abstract: "Governed evidence-notebook curriculum: scientific and physics-informed ML methods absorbed under the estate evidence mandate. Deterministic scripts are the audit rail; notebooks are governed evidence, never gates."
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/szl-scientific-ml-curriculum"
+license: Apache-2.0
