@@ -1,0 +1,147 @@
+{
+  "authority": "NONE",
+  "historical_result_source_sha256": "f67a37a5c3e360b9bc6e4dbac1995d3a9a49f8967800277b51d4a42da1fb2cee",
+  "normal_sha256": "a961ac6a2cc2a04000013195c6059223718efd301c89ddf8f2ae86f347e9fe48",
+  "optimized_sha256": "a961ac6a2cc2a04000013195c6059223718efd301c89ddf8f2ae86f347e9fe48",
+  "portable_result_source_sha256": "a5624464f9eae3e5a6447483a1eae1231775208768500f8057d0d8efa25daa0c",
+  "result": {
+    "assignment_sha256": "407f0d6522b26e1b6640d5671ba4b117f93c58f94279ddb7313309d7883fd244",
+    "comparison_digest": "128b37e29cd49a387978dc6623c9ceead8f0870e9774ca62e7b1c726d346f279",
+    "comparisons": 4224,
+    "controls_passed": 6,
+    "dataset_sha256": "6745137b965dfa9692fad0cd8fd623985054cdec8ca1a6c59e09ae2e629aaeb6",
+    "folds": [
+      {
+        "fallback": {
+          "crystal_system": 0,
+          "space_group": 20
+        },
+        "fold": 0,
+        "mae": {
+          "crystal_system": "0.6647745901639344262295081967",
+          "global": "0.6851229508196721311475409836",
+          "shuffled_space_group": "0.6636885245901639344262295082",
+          "space_group": "0.6231147540983606557377049180"
+        },
+        "systems": 199,
+        "test": 244,
+        "train": 812
+      },
+      {
+        "fallback": {
+          "crystal_system": 0,
+          "space_group": 26
+        },
+        "fold": 1,
+        "mae": {
+          "crystal_system": "0.6884473684210526315789473684",
+          "global": "0.6875263157894736842105263158",
+          "shuffled_space_group": "0.6616052631578947368421052632",
+          "space_group": "0.669"
+        },
+        "systems": 167,
+        "test": 190,
+        "train": 866
+      },
+      {
+        "fallback": {
+          "crystal_system": 0,
+          "space_group": 21
+        },
+        "fold": 2,
+        "mae": {
+          "crystal_system": "0.5955238095238095238095238095",
+          "global": "0.5848095238095238095238095238",
+          "shuffled_space_group": "0.5970476190476190476190476190",
+          "space_group": "0.5348571428571428571428571429"
+        },
+        "systems": 171,
+        "test": 210,
+        "train": 846
+      },
+      {
+        "fallback": {
+          "crystal_system": 0,
+          "space_group": 26
+        },
+        "fold": 3,
+        "mae": {
+          "crystal_system": "0.6930787037037037037037037037",
+          "global": "0.6829629629629629629629629630",
+          "shuffled_space_group": "0.7398611111111111111111111111",
+          "space_group": "0.635"
+        },
+        "systems": 185,
+        "test": 216,
+        "train": 840
+      },
+      {
+        "fallback": {
+          "crystal_system": 0,
+          "space_group": 31
+        },
+        "fold": 4,
+        "mae": {
+          "crystal_system": "0.6998724489795918367346938776",
+          "global": "0.7124489795918367346938775510",
+          "shuffled_space_group": "0.7383418367346938775510204082",
+          "space_group": "0.6952040816326530612244897959"
+        },
+        "systems": 164,
+        "test": 196,
+        "train": 860
+      }
+    ],
+    "leave_space_group_out_fallback_checks": 1056,
+    "mae": {
+      "crystal_system": "0.6675662878787878787878787879",
+      "global": "0.6702367424242424242424242424",
+      "shuffled_space_group": "0.6794981060606060606060606061",
+      "space_group": "0.6296306818181818181818181818"
+    },
+    "physical_verified": false,
+    "production_authority": "NONE",
+    "protocol_sha256": "93f7a0b47aceaff29ae55042ba5b2d3a4bff2b3575c2b946a494aad964f0e39f",
+    "rmse": {
+      "crystal_system": "1.177831071162995638931964205",
+      "global": "1.176522003458164024664741837",
+      "shuffled_space_group": "1.180921150313421966181876007",
+      "space_group": "1.140440567280908330280875790"
+    },
+    "rows": 1056,
+    "schema": "szl.materials.chemical-system-holdout-receipt/v1",
+    "scope": "REVIEW_ONLY",
+    "source_sha256": "a5624464f9eae3e5a6447483a1eae1231775208768500f8057d0d8efa25daa0c",
+    "strata": {
+      "crystal_system": {
+        "fallback": {
+          "candidate_mae": null,
+          "global_mae": null,
+          "rows": 0
+        },
+        "supported": {
+          "candidate_mae": "0.6675662878787878787878787879",
+          "global_mae": "0.6702367424242424242424242424",
+          "rows": 1056
+        }
+      },
+      "space_group": {
+        "fallback": {
+          "candidate_mae": "0.7764919354838709677419354839",
+          "global_mae": "0.7764919354838709677419354839",
+          "rows": 124
+        },
+        "supported": {
+          "candidate_mae": "0.6100912017167381974248927039",
+          "global_mae": "0.6560997854077253218884120172",
+          "rows": 932
+        }
+      }
+    },
+    "systems": 886,
+    "willay_source_sha256": "1f0566289d3e0dbbf6d1816ebccaf3d76e79f3c98d66c2117f6abc56bc0e2b3f"
+  },
+  "same_results_except_source_identity": true,
+  "schema": "szl.materials.chemical-system-source-review/v1",
+  "status": "REVIEW_ONLY"
+}
