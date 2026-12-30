@@ -19,11 +19,28 @@ def read(path,pin):
 def dec(v):
  req(type(v) is str and re.fullmatch(r"[0-9]{1,5}(?:\.[0-9]{1,40})?",v) is not None,"nonnegative decimal expected")
  return Decimal(v)
+def validate_folds(folds, total):
+ req(type(total) is int and total>0 and type(folds) is list and len(folds)==5,"fold count")
+ req(all(type(f) is dict and type(f.get("fold")) is int for f in folds),"fold identity")
+ req([f["fold"] for f in folds]==list(range(5)),"fold order/uniqueness")
+ for f in folds:
+  req(all(type(f.get(k)) is int and f[k]>=0 for k in ("heldout","support","fallback")),"fold counts")
+  req(f["heldout"]>0 and f["heldout"]==f["support"]+f["fallback"],"fold coverage")
+ req(sum(f["heldout"] for f in folds)==total,"total coverage")
+def validate_graph(nodes,edges,n_nodes,n_edges):
+ req(type(nodes) is list and type(edges) is list and len(nodes)==n_nodes and len(edges)==n_edges,"graph count")
+ req(all(type(n) is dict and type(n.get("id")) is str and bool(n["id"]) for n in nodes),"node identity")
+ ids=[n["id"] for n in nodes];known=set(ids);req(len(ids)==len(known),"duplicate node")
+ seen=set()
+ for e in edges:
+  req(type(e) is dict and all(type(e.get(k)) is str and bool(e[k]) for k in ("from","to","type")),"edge identity")
+  req(e["from"] in known and e["to"] in known and e["from"]!=e["to"],"invalid endpoint")
+  key=(e["from"],e["to"],e["type"]);req(key not in seen,"duplicate typed edge");seen.add(key)
 def row(label,r,base,cand,shuffle,old):
  req(r["physical_verified"] is False and r["production_authority"]=="NONE","authority")
  folds=r["folds"];n=r["rows"]
- req(type(n) is int and n==1056 and [f["fold"] for f in folds]==list(range(5)),"coverage")
- req(sum(f["test"] for f in folds)==n and all(type(f["test"]) is int and 0<f["test"]<n and f["train"]+f["test"]==n for f in folds),"fold counts")
+ req(type(n) is int and n==1056 and all(type(f.get("fold")) is int for f in folds) and [f["fold"] for f in folds]==list(range(5)),"coverage")
+ req(sum(f["test"] for f in folds)==n and all(type(f["test"]) is int and 0<f["test"]<n and type(f["train"]) is int and f["train"]+f["test"]==n for f in folds),"fold counts")
  rows=[]
  for f in folds:
   b=f["baseline_mae"] if old else f["mae"]["global"]
@@ -35,6 +52,7 @@ def row(label,r,base,cand,shuffle,old):
  for key,target in zip(("baseline","candidate","shuffle"),(base,cand,shuffle)):
   avg=sum(dec(x[key])*x["heldout"] for x in rows)/n
   req(abs(avg-dec(target))<Decimal("1e-24"),"aggregate")
+ validate_folds(rows,n)
  fb=sum(x["fallback"] for x in rows)
  req(dec(base)>0,"baseline zero")
  return {"protocol":label,"rows":n,"support":n-fb,"fallback":fb,"mae":{"global":base,"space_group":cand,"shuffled":shuffle},"improvement_percent":str(((1-dec(cand)/dec(base))*100).quantize(Decimal(".01"))),"folds":rows,"protocol_sha256":r["protocol_sha256"],"assignment_sha256":r["assignment_sha256"]}
@@ -54,7 +72,7 @@ def project(oldpath,newpath):
  for j,(k,rr) in enumerate(zip(["composition","chemical"],[first,second])):
   for f in rr["folds"]:
    i=f["fold"];key=f"{k}-{i}";nodes.append({"id":key,"label":f"{k} fold {i}","type":"fold","xyz":[(-3.4 if j==0 else 3.4),(i-2)*0.85,0.8],"heldout":f["heldout"],"fallback":f["fallback"],"candidate_mae":f["candidate"]});edges.append({"from":k,"to":key,"type":"contains_fold"})
- req(len({n["id"] for n in nodes})==13 and len(edges)==12,"graph")
+ validate_graph(nodes,edges,13,12)
  return {"schema":"szl.materials.comparison-projection/v1","status":"REVIEW_ONLY","authority":"NONE","independent_review":"PENDING","physical_verified":False,"source":"https://zenodo.org/records/4987552","receipts":[OLD,NEW],"dataset_sha256":x["dataset_sha256"],"protocols":[first,second],"graph":{"nodes":nodes,"edges":edges,"layout":"illustrative coordinates, actual recorded protocol membership; not a physical reconstruction"}}
 def html(p):
  esc=lambda x:escape(str(x),quote=True)
