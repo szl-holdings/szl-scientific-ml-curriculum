@@ -1,0 +1,83 @@
+{
+  "normal_log_sha256": "3e20b1b9fcee0e920378e52ec7f3c7c3a905648868e464d744b3b79f1ec12abd",
+  "optimized_log_sha256": "3e20b1b9fcee0e920378e52ec7f3c7c3a905648868e464d744b3b79f1ec12abd",
+  "references": [
+    "https://zenodo.org/records/4987552",
+    "https://doi.org/10.1038/sdata.2016.134",
+    "https://github.com/materialsproject/matbench",
+    "https://hackingmaterials.lbl.gov/automatminer/datasets.html"
+  ],
+  "result": {
+    "assignment_sha256": "c7ecea99ef3229302d87368b03951d68029229ec896acd91b29ef6418f66d564",
+    "comparison_digest": "b1531368244612068285f4ff101d31e18c20dad801e97bb6e65f7a5b7009fa8c",
+    "coverage": 1056,
+    "dataset_sha256": "6745137b965dfa9692fad0cd8fd623985054cdec8ca1a6c59e09ae2e629aaeb6",
+    "folds": [
+      {
+        "baseline_mae": "0.6064864864864864864864864865",
+        "candidate_fallback": 19,
+        "candidate_mae": "0.5343513513513513513513513514",
+        "fold": 0,
+        "shuffle_mae": "0.6367027027027027027027027027",
+        "test": 185,
+        "train": 871
+      },
+      {
+        "baseline_mae": "0.6919545454545454545454545455",
+        "candidate_fallback": 30,
+        "candidate_mae": "0.6399772727272727272727272727",
+        "fold": 1,
+        "shuffle_mae": "0.7127272727272727272727272727",
+        "test": 220,
+        "train": 836
+      },
+      {
+        "baseline_mae": "0.6866129032258064516129032258",
+        "candidate_fallback": 36,
+        "candidate_mae": "0.6679233870967741935483870968",
+        "fold": 2,
+        "shuffle_mae": "0.6894959677419354838709677419",
+        "test": 248,
+        "train": 808
+      },
+      {
+        "baseline_mae": "0.7094660194174757281553398058",
+        "candidate_fallback": 23,
+        "candidate_mae": "0.6512621359223300970873786408",
+        "fold": 3,
+        "shuffle_mae": "0.7226699029126213592233009709",
+        "test": 206,
+        "train": 850
+      },
+      {
+        "baseline_mae": "0.6423857868020304568527918782",
+        "candidate_fallback": 24,
+        "candidate_mae": "0.5911421319796954314720812183",
+        "fold": 4,
+        "shuffle_mae": "0.6540101522842639593908629442",
+        "test": 197,
+        "train": 859
+      }
+    ],
+    "global_mae": "0.6698958333333333333333333333",
+    "group_median_mae": "0.6211268939393939393939393939",
+    "groups": 964,
+    "negative_controls": [
+      "duplicate id",
+      "cross-fold group",
+      "target derived feature",
+      "missing prediction abstains"
+    ],
+    "paired_candidate_minus_baseline_mae": "-0.04876893939393939393939393939",
+    "physical_verified": false,
+    "production_authority": "NONE",
+    "protocol_sha256": "d3a5ae359f4138b56e089e0f0dbe6d1880eea2a8bd97a710bedaa5db7b972d2d",
+    "rows": 1056,
+    "schema": "szl.materials.grouped-baseline-receipt/v1",
+    "scope": "historical computed DFPT refractive indexes; internal composition-grouped split; not Matbench result; no deployed model or measurement claim",
+    "shuffled_group_mae": "0.6849384469696969696969696970",
+    "willay_exact_error_comparisons": 3168
+  },
+  "script_sha256": "8bf774c8b09ec54f0d94bd82ba4436e607c51b5c13f493bd02bd42eee7345567",
+  "status": "REVIEW_ONLY"
+}
